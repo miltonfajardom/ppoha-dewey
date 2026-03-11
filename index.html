@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PPOHA – Dewey University</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --azul: #3fa9f5;
+    --rojo: #C40123;
+    --gris: #edecedff;
+    --navy: #0d2240;
+    --white: #ffffff;
+    --text: #1a1a2e;
+    --muted: #666;
+    --light-bg: #f8f9fc;
+    --card-border: #e2e8f0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Open Sans', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* TOP BAR */
+  .top-bar {
+    background: var(--navy);
+    padding: 0.5rem 2.5rem;
+    display: flex;
+    justify-content: flex-end;
+    gap: 1.5rem;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.7);
+  }
+  .top-bar a { color: rgba(255,255,255,0.7); text-decoration: none; }
+  .top-bar a:hover { color: var(--azul); }
+
+  /* NAV */
+  nav {
+    background: var(--white);
+    border-bottom: 3px solid var(--rojo);
+    padding: 0.9rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+  }
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .nav-badge {
+    background: var(--rojo);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 1.1rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 4px;
+    letter-spacing: 1px;
+  }
+  .nav-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.3;
+  }
+  .nav-name small { font-weight: 400; color: var(--muted); display: block; font-size: 0.72rem; }
+  .nav-links { display: flex; gap: 0.2rem; list-style: none; }
+  .nav-links a {
+    color: var(--navy);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.5rem 0.9rem;
+    border-radius: 5px;
+    transition: all 0.2s;
+    font-family: 'Montserrat', sans-serif;
+  }
+  .nav-links a:hover { background: var(--azul); color: white; }
+  .nav-links a.active { background: var(--rojo); color: white; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #1a3a6e 55%, #0d2a50 100%);
+    padding: 4.5rem 2.5rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 500px; height: 500px;
+    border: 2px solid rgba(63,169,245,0.12);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -120px; right: 8%;
+    width: 350px; height: 350px;
+    border: 1px solid rgba(196,1,35,0.15);
+    border-radius: 50%;
+  }
+  /* Red stripe accent */
+  .hero-stripe {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 6px;
+    background: linear-gradient(to bottom, var(--rojo), var(--azul));
+  }
+  .hero-content { max-width: 720px; position: relative; z-index: 1; }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(63,169,245,0.15);
+    border: 1px solid rgba(63,169,245,0.35);
+    color: var(--azul);
+    padding: 0.35rem 1rem;
+    border-radius: 50px;
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 1.4rem;
+    font-family: 'Montserrat', sans-serif;
+  }
+  .hero h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(2rem, 4.5vw, 3.4rem);
+    color: var(--white);
+    line-height: 1.15;
+    font-weight: 900;
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 .azul { color: var(--azul); }
+  .hero h1 .rojo { color: #ff4d6d; }
+  .hero p {
+    color: rgba(255,255,255,0.72);
+    font-size: 1rem;
+    line-height: 1.75;
+    max-width: 580px;
+    margin-bottom: 2rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn { 
+    display: inline-block;
+    padding: 0.78rem 1.8rem;
+    border-radius: 6px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    transition: all 0.22s;
+  }
+  .btn-red { background: var(--rojo); color: white; }
+  .btn-red:hover { background: #e0012a; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(196,1,35,0.35); }
+  .btn-blue { background: var(--azul); color: white; }
+  .btn-blue:hover { background: #2290e0; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(63,169,245,0.35); }
+  .btn-ghost { border: 1.5px solid rgba(255,255,255,0.3); color: white; }
+  .btn-ghost:hover { border-color: var(--azul); color: var(--azul); }
+
+  /* QUICK LINKS BAR */
+  .quick-bar {
+    background: var(--gris);
+    border-bottom: 2px solid #ddd;
+    padding: 1rem 2.5rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .quick-bar-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    margin-right: 0.5rem;
+  }
+  .quick-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--white);
+    border: 1px solid #ccc;
+    color: var(--navy);
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .quick-link:hover { background: var(--azul); color: white; border-color: var(--azul); }
+
+  /* SECTION BASE */
+  section { padding: 4.5rem 2.5rem; }
+  .sec-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--rojo);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .sec-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(1.6rem, 2.8vw, 2.3rem);
+    color: var(--navy);
+    font-weight: 900;
+    margin-bottom: 0.7rem;
+    line-height: 1.2;
+  }
+  .sec-sub {
+    color: var(--muted);
+    font-size: 0.93rem;
+    line-height: 1.7;
+    max-width: 620px;
+    margin-bottom: 2.8rem;
+  }
+  .sec-line {
+    width: 45px; height: 3px;
+    background: linear-gradient(to right, var(--rojo), var(--azul));
+    border-radius: 2px;
+    margin-bottom: 1.3rem;
+  }
+
+  /* ===== HORARIO ===== */
+  .horario-sec { background: var(--navy); }
+  .horario-sec .sec-title { color: white; }
+  .horario-sec .sec-sub { color: rgba(255,255,255,0.6); }
+  .horario-sec .sec-label { color: var(--azul); }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.4rem;
+    max-width: 1100px;
+    margin-bottom: 2rem;
+  }
+  .team-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(63,169,245,0.2);
+    border-radius: 14px;
+    padding: 1.8rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .team-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--rojo), var(--azul));
+  }
+  .team-card:hover {
+    background: rgba(63,169,245,0.12);
+    border-color: var(--azul);
+    transform: translateY(-3px);
+  }
+  .member-role {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--azul);
+    font-weight: 700;
+    font-family: 'Montserrat', sans-serif;
+    margin-bottom: 0.4rem;
+  }
+  .member-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: white;
+    margin-bottom: 0.3rem;
+  }
+  .member-email {
+    font-size: 0.76rem;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 0.2rem;
+  }
+  .member-phone {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 1.1rem;
+  }
+  .schedule-rows { display: flex; flex-direction: column; gap: 0.4rem; }
+  .sch-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    padding: 0.45rem 0.8rem;
+    background: rgba(255,255,255,0.05);
+    border-radius: 6px;
+  }
+  .sch-day { color: rgba(255,255,255,0.6); }
+  .sch-time { color: white; font-weight: 600; }
+  .sch-note {
+    font-size: 0.73rem;
+    color: rgba(255,255,255,0.45);
+    font-style: italic;
+    margin-top: 0.7rem;
+  }
+
+  .sabados-card {
+    background: linear-gradient(135deg, rgba(196,1,35,0.25), rgba(196,1,35,0.1));
+    border: 1px solid rgba(196,1,35,0.4);
+    border-radius: 14px;
+    padding: 1.5rem 1.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    max-width: 700px;
+    margin-bottom: 1.5rem;
+  }
+  .sabados-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #ff4d6d;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .sabados-time {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: white;
+  }
+  .sabados-note {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.55);
+  }
+  .presencial-tag {
+    background: rgba(63,169,245,0.2);
+    border: 1px solid var(--azul);
+    color: var(--azul);
+    font-size: 0.72rem;
+    font-weight: 700;
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 0.35rem 0.9rem;
+    border-radius: 50px;
+  }
+
+  /* ===== VIDEOS ===== */
+  .videos-sec { background: var(--light-bg); }
+
+  .vid-categories {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.2rem;
+  }
+  .cat-pill {
+    padding: 0.5rem 1.2rem;
+    border: 1.5px solid var(--card-border);
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    font-family: 'Montserrat', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: white;
+    color: var(--muted);
+    text-decoration: none;
+    display: inline-block;
+  }
+  .cat-pill.active, .cat-pill:hover {
+    background: var(--navy);
+    color: var(--azul);
+    border-color: var(--navy);
+  }
+
+  .vids-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+    gap: 1.4rem;
+    max-width: 1150px;
+  }
+  .vid-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--card-border);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    transition: all 0.28s;
+    text-decoration: none;
+    display: block;
+    color: inherit;
+  }
+  .vid-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 35px rgba(0,0,0,0.11);
+    border-color: var(--azul);
+  }
+  .vid-thumb {
+    width: 100%;
+    aspect-ratio: 16/9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .vid-thumb.t1 { background: linear-gradient(135deg, #0d2240, #1a4a8e); }
+  .vid-thumb.t2 { background: linear-gradient(135deg, #3a0d22, #8e1a40); }
+  .vid-thumb.t3 { background: linear-gradient(135deg, #0d3a22, #1a8e50); }
+  .vid-thumb.t4 { background: linear-gradient(135deg, #1a2a0d, #4a8e1a); }
+
+  .play-circle {
+    width: 52px; height: 52px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s;
+  }
+  .play-circle::after {
+    content: '';
+    border-left: 17px solid var(--navy);
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    margin-left: 4px;
+  }
+  .vid-card:hover .play-circle {
+    background: var(--azul);
+    transform: scale(1.12);
+  }
+  .vid-card:hover .play-circle::after { border-left-color: white; }
+
+  .vid-cat-tag {
+    position: absolute;
+    top: 10px; left: 10px;
+    background: rgba(0,0,0,0.5);
+    color: var(--azul);
+    font-size: 0.66rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 0.28rem 0.65rem;
+    border-radius: 4px;
+    font-weight: 700;
+    font-family: 'Montserrat', sans-serif;
+  }
+  .vid-body { padding: 1.2rem 1.3rem; }
+  .vid-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--navy);
+    line-height: 1.45;
+    margin-bottom: 0.4rem;
+  }
+  .vid-desc {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.55;
+    margin-bottom: 0.9rem;
+  }
+  .vid-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--gris);
+    padding-top: 0.75rem;
+  }
+  .vid-type { font-size: 0.73rem; color: var(--muted); }
+  .vid-arrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--azul);
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  /* ===== RECURSOS APA ===== */
+  .apa-sec { background: white; }
+  .apa-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+    gap: 1.3rem;
+    max-width: 1150px;
+  }
+  .apa-card {
+    border: 1.5px solid var(--card-border);
+    border-radius: 12px;
+    padding: 1.8rem 1.6rem;
+    background: var(--light-bg);
+    transition: all 0.25s;
+    position: relative;
+  }
+  .apa-card:hover {
+    border-color: var(--azul);
+    background: white;
+    box-shadow: 0 8px 28px rgba(63,169,245,0.12);
+    transform: translateY(-3px);
+  }
+  .apa-icon-wrap {
+    width: 46px; height: 46px;
+    background: var(--navy);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+  }
+  .apa-card-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--navy);
+    margin-bottom: 0.4rem;
+  }
+  .apa-card-desc {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 1.1rem;
+  }
+  .apa-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--navy);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    font-family: 'Montserrat', sans-serif;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+  }
+  .apa-btn:hover { background: var(--azul); }
+  .new-tag {
+    position: absolute;
+    top: 14px; right: 14px;
+    background: var(--rojo);
+    color: white;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 0.2rem 0.55rem;
+    border-radius: 4px;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  /* ===== IA HERRAMIENTAS ===== */
+  .ia-sec { background: var(--gris); }
+  .ia-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 1.2rem;
+    max-width: 1150px;
+  }
+  .ia-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem 1.6rem;
+    border: 1px solid var(--card-border);
+    transition: all 0.25s;
+    text-decoration: none;
+    display: block;
+    color: inherit;
+  }
+  .ia-card:hover {
+    box-shadow: 0 8px 25px rgba(0,0,0,0.09);
+    transform: translateY(-3px);
+    border-color: var(--azul);
+  }
+  .ia-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    font-family: 'Montserrat', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0.25rem 0.7rem;
+    border-radius: 4px;
+    margin-bottom: 0.9rem;
+  }
+  .ia-logo.gpt { background: #10a37f22; color: #10a37f; }
+  .ia-logo.gemini { background: #4285f422; color: #4285f4; }
+  .ia-card-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--navy);
+    margin-bottom: 0.35rem;
+    line-height: 1.4;
+  }
+  .ia-card-desc {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .ia-arrow {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 0.8rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--azul);
+    font-family: 'Montserrat', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* ===== PLAYLISTS ===== */
+  .playlist-sec { background: var(--light-bg); }
+  .playlist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.2rem;
+    max-width: 900px;
+  }
+  .pl-card {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--card-border);
+    text-decoration: none;
+    display: block;
+    background: white;
+    transition: all 0.25s;
+  }
+  .pl-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0,0,0,0.1); }
+  .pl-header {
+    padding: 2.2rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+  }
+  .pl-header.salud { background: linear-gradient(135deg, #1a3a5c, #2d6aad); }
+  .pl-header.coloc { background: linear-gradient(135deg, #3a1a5c, #7a2dad); }
+  .pl-header.fab   { background: linear-gradient(135deg, #1a4c1a, #2d8e2d); }
+  .pl-body { padding: 1.1rem 1.4rem; }
+  .pl-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--navy);
+    margin-bottom: 0.3rem;
+  }
+  .pl-desc { font-size: 0.78rem; color: var(--muted); }
+  .pl-youtube {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-top: 0.7rem;
+    font-size: 0.72rem;
+    color: #ff0000;
+    font-weight: 700;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  /* ===== CONTACTO ===== */
+  .contact-sec {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+  }
+  .contact-sec .sec-title { color: white; }
+  .contact-sec .sec-sub { color: rgba(255,255,255,0.6); margin: 0 auto 2.5rem; }
+  .contact-sec .sec-label { color: var(--azul); }
+  .contact-row {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+    max-width: 700px;
+    margin: 0 auto 2.5rem;
+  }
+  .c-item { text-align: center; }
+  .c-icon-box {
+    width: 50px; height: 50px;
+    background: rgba(63,169,245,0.15);
+    border: 1px solid rgba(63,169,245,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    margin: 0 auto 0.6rem;
+  }
+  .c-label-txt {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--azul);
+    font-weight: 700;
+    font-family: 'Montserrat', sans-serif;
+    margin-bottom: 0.25rem;
+  }
+  .c-val-txt { font-size: 0.9rem; color: rgba(255,255,255,0.85); }
+
+  /* FOOTER */
+  footer {
+    background: #060e1a;
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 2rem 1.5rem;
+    font-size: 0.75rem;
+    line-height: 1.8;
+  }
+  footer a { color: var(--azul); text-decoration: none; }
+  footer strong { color: rgba(255,255,255,0.6); }
+
+  /* BIBLIOTECA BANNER */
+  .bib-banner {
+    background: linear-gradient(135deg, #f5c518 0%, #f0b000 100%);
+    padding: 1.3rem 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .bib-banner-text strong {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    font-weight: 900;
+    color: var(--navy);
+    display: block;
+  }
+  .bib-banner-text span {
+    font-size: 0.82rem;
+    color: rgba(13,34,64,0.75);
+  }
+  .bib-btn {
+    background: var(--navy);
+    color: white;
+    padding: 0.65rem 1.6rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    transition: all 0.2s;
+  }
+  .bib-btn:hover { background: #1a3a6e; }
+
+  @media(max-width:720px) {
+    nav { padding: 0.9rem 1.2rem; }
+    .nav-links { display: none; }
+    section { padding: 3rem 1.2rem; }
+    .hero { padding: 3rem 1.2rem 3.5rem; }
+    .quick-bar, .top-bar { padding: 0.6rem 1.2rem; }
+    .bib-banner { padding: 1.2rem; }
+    .contact-row { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <a href="https://www.dewey.edu">www.dewey.edu</a>
+  <a href="mailto:ppoha@dewey.edu">ppoha@dewey.edu</a>
+  <a href="tel:7877108999">(787) 710-8999</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-badge">PPOHA</div>
+    <div class="nav-name">
+      Dewey University
+      <small>Título V Part B · P031M220032</small>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#horario">Horario</a></li>
+    <li><a href="#videos">Videos</a></li>
+    <li><a href="#apa">Recursos APA</a></li>
+    <li><a href="#ia">Herramientas IA</a></li>
+    <li><a href="#playlists">Playlists</a></li>
+    <li><a href="#contacto" class="active">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-stripe"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">✦ Iniciativa Federal · Escuela Graduada</div>
+    <h1>Elevando el <span class="azul">Potencial</span><br>a través de la <span class="rojo">Mentoría</span></h1>
+    <p>El proyecto PPOHA en Dewey University ofrece mentoría personalizada, recursos de investigación y herramientas académicas para los estudiantes de maestría.</p>
+    <div class="hero-btns">
+      <a href="#horario" class="btn btn-red">Ver Horario de Apoyo</a>
+      <a href="#apa" class="btn btn-blue">Recursos APA</a>
+      <a href="#videos" class="btn btn-ghost">Ver Videos</a>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK ACCESS -->
+<div class="quick-bar">
+  <span class="quick-bar-label">Acceso Rápido:</span>
+  <a href="https://miltonfajardom.github.io/guia-normas-apa/" target="_blank" class="quick-link">📖 Guía APA 7</a>
+  <a href="https://miltonfajardom.github.io/Tablas-de-contenido-autom-ticas-/" target="_blank" class="quick-link">📋 Tabla de Contenido</a>
+  <a href="https://docs.google.com/document/d/1_MSdjMOJE7N8Y0IDN9K7kpnfJ6NNnF6xIKl8zMBb-EA/edit?usp=sharing" target="_blank" class="quick-link">📝 Guía de Tesis</a>
+  <a href="https://biblioteca.dewey.edu" target="_blank" class="quick-link">📚 Biblioteca Virtual</a>
+</div>
+
+<!-- BIBLIOTECA BANNER -->
+<div class="bib-banner">
+  <div class="bib-banner-text">
+    <strong>📚 Biblioteca Virtual – Dewey University</strong>
+    <span>Catálogo de libros · Bases de datos 24/7 · Catálogo Escuela Graduada · Disponible desde cualquier lugar</span>
+  </div>
+  <a href="https://biblioteca.dewey.edu" target="_blank" class="bib-btn">Acceder a la Biblioteca →</a>
+</div>
+
+<!-- HORARIOS -->
+<section class="horario-sec" id="horario">
+  <div class="sec-label">Centro de Apoyo Técnico</div>
+  <div class="sec-title">Horario del Equipo Canvas</div>
+  <div class="sec-line"></div>
+  <div class="sec-sub">Nuestro equipo de apoyo está disponible para asistirte con Canvas, la plataforma de aprendizaje híbrido y recursos académicos.</div>
+
+  <div class="team-grid">
+
+    <!-- Palmira Benítez -->
+    <div class="team-card">
+      <div class="member-role">🖥 LMS Administrator</div>
+      <div class="member-name">Palmira Benítez</div>
+      <div class="member-email">palmira.benitez@dewey.edu</div>
+      <div class="member-phone">📞 787-710-9462</div>
+      <div class="schedule-rows">
+        <div class="sch-row">
+          <span class="sch-day">Lunes, Jue, Vie</span>
+          <span class="sch-time">9:00 AM – 6:00 PM</span>
+        </div>
+        <div class="sch-row">
+          <span class="sch-day">Martes y Mié</span>
+          <span class="sch-time">11:00 AM – 8:00 PM</span>
+        </div>
+      </div>
+      <div class="sch-note">* Lunes, miércoles y sábados: presencial en Hato Rey</div>
+    </div>
+
+    <!-- Nicole Torres -->
+    <div class="team-card">
+      <div class="member-role">💬 Virtual Support Official</div>
+      <div class="member-name">Nicole Torres</div>
+      <div class="member-email">nicole.torres2@dewey.edu</div>
+      <div class="member-phone">📞 787-710-9450</div>
+      <div class="schedule-rows">
+        <div class="sch-row">
+          <span class="sch-day">Lunes a Viernes</span>
+          <span class="sch-time">8:30 AM – 5:30 PM</span>
+        </div>
+      </div>
+      <div class="sch-note">Apoyo virtual disponible toda la semana</div>
+    </div>
+
+    <!-- Abraham Oquendo -->
+    <div class="team-card">
+      <div class="member-role">🎓 Coordinador Hyflex</div>
+      <div class="member-name">Abraham Oquendo</div>
+      <div class="member-email">abraham.oquendo1@dewey.edu</div>
+      <div class="member-phone">📞 787-545-3948</div>
+      <div class="schedule-rows">
+        <div class="sch-row">
+          <span class="sch-day">Lunes, Jue, Vie</span>
+          <span class="sch-time">9:00 AM – 6:00 PM</span>
+        </div>
+        <div class="sch-row">
+          <span class="sch-day">Martes y Mié</span>
+          <span class="sch-time">11:00 AM – 8:00 PM</span>
+        </div>
+      </div>
+      <div class="sch-note">Ambiente de Aprendizaje Híbrido (Hyflex)</div>
+    </div>
+
+  </div>
+
+  <!-- Sábados Rotativos -->
+  <div class="sabados-card">
+    <div>
+      <div class="sabados-label">📅 Sábados Rotativos</div>
+      <div class="sabados-time">8:00 AM – 5:00 PM</div>
+      <div class="sabados-note">Cobertura rotativa entre los miembros del equipo</div>
+    </div>
+    <div class="presencial-tag">★ Presencial · Hato Rey</div>
+  </div>
+
+  <!-- Palmira Canvas Support -->
+  <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(63,169,245,0.2); border-radius:12px; padding:1.3rem 1.8rem; max-width:660px; display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+    <div style="font-size:1.5rem;">🐼</div>
+    <div>
+      <div style="font-family:'Montserrat',sans-serif; font-weight:700; color:white; font-size:0.92rem; margin-bottom:0.3rem;">¡Línea de Apoyo Virtual · Palmira!</div>
+      <div style="font-size:0.8rem; color:rgba(255,255,255,0.6);">¿Necesitas ayuda técnica con Canvas? Lun–Jue: 8:30am–7pm · Vie: 9am–6pm · Sáb: 8am–5pm</div>
+    </div>
+    <a href="https://portal.dewey.edu" target="_blank" class="btn btn-blue" style="font-size:0.75rem; padding:0.55rem 1.2rem;">Acceder →</a>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section class="videos-sec" id="videos">
+  <div class="sec-label">Tutoriales Académicos</div>
+  <div class="sec-title">Videos de Apoyo</div>
+  <div class="sec-line"></div>
+  <div class="sec-sub">Aprende a tu ritmo con estos tutoriales sobre tabla de contenido, normas APA, tesis y más herramientas académicas.</div>
+
+  <div class="vid-categories">
+    <span class="cat-pill active">Todos</span>
+    <span class="cat-pill">Tabla de Contenido</span>
+    <span class="cat-pill">Normas APA</span>
+    <span class="cat-pill">Tesis</span>
+    <span class="cat-pill">Finanzas</span>
+  </div>
+
+  <div class="vids-grid">
+
+    <a href="https://drive.google.com/file/d/16PSbknlkDVrk-J8xapcB3dffbv1NzTUK/view" target="_blank" class="vid-card">
+      <div class="vid-thumb t1">
+        <span class="vid-cat-tag">Tabla de Contenido</span>
+        <div class="play-circle"></div>
+      </div>
+      <div class="vid-body">
+        <div class="vid-title">Generar la Tabla de Contenido Automática</div>
+        <div class="vid-desc">Tutorial completo para crear una tabla de contenido automática en Word y Google Docs.</div>
+        <div class="vid-footer">
+          <span class="vid-type">📁 Google Drive</span>
+          <span class="vid-arrow">Ver →</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="https://drive.google.com/file/d/16PSbknlkDVrk-J8xapcB3dffbv1NzTUK/view?usp=sharing" target="_blank" class="vid-card">
+      <div class="vid-thumb t2">
+        <span class="vid-cat-tag">Tabla de Contenido</span>
+        <div class="play-circle"></div>
+      </div>
+      <div class="vid-body">
+        <div class="vid-title">Tabla de Contenido – Parte 2</div>
+        <div class="vid-desc">Continúa aprendiendo: estilos de encabezado, actualización automática y formato final.</div>
+        <div class="vid-footer">
+          <span class="vid-type">📁 Google Drive</span>
+          <span class="vid-arrow">Ver →</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="https://miltonfajardom.github.io/Tablas-de-contenido-autom-ticas-/" target="_blank" class="vid-card">
+      <div class="vid-thumb t3">
+        <span class="vid-cat-tag">Guía Web</span>
+        <div class="play-circle"></div>
+      </div>
+      <div class="vid-body">
+        <div class="vid-title">Guía Completa: Tabla de Contenido</div>
+        <div class="vid-desc">Recurso web interactivo con guía paso a paso para Word y Google Docs.</div>
+        <div class="vid-footer">
+          <span class="vid-type">🌐 Sitio Web</span>
+          <span class="vid-arrow">Abrir →</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="https://docs.google.com/document/d/1lPv_JsFh1Ef9DxxGPckzmGQPPiXy-rMR8vgt9atwi8U/edit?usp=sharing" target="_blank" class="vid-card">
+      <div class="vid-thumb t4">
+        <span class="vid-cat-tag">Documento</span>
+        <div class="play-circle"></div>
+      </div>
+      <div class="vid-body">
+        <div class="vid-title">Tabla de Contenido y Cuerpo del Texto</div>
+        <div class="vid-desc">Plantilla de Google Docs con la estructura completa del cuerpo del texto con APA 7.</div>
+        <div class="vid-footer">
+          <span class="vid-type">📄 Google Docs</span>
+          <span class="vid-arrow">Abrir →</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="https://www.youtube.com/watch?v=ljGmnnJStzM" target="_blank" class="vid-card">
+      <div class="vid-thumb t2">
+        <span class="vid-cat-tag">Finanzas</span>
+        <div class="play-circle"></div>
+      </div>
+      <div class="vid-body">
+        <div class="vid-title">Módulo de Finanzas Personales</div>
+        <div class="vid-desc">Video explicativo del módulo de finanzas personales para estudiantes.</div>
+        <div class="vid-footer">
+          <span class="vid-type">▶ YouTube</span>
+          <span class="vid-arrow">Ver →</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="https://docs.google.com/document/d/1_MSdjMOJE7N8Y0IDN9K7kpnfJ6NNnF6xIKl8zMBb-EA/edit?usp=sharing" target="_blank" class="vid-card">
+      <div class="vid-thumb t1">
+        <span class="vid-cat-tag">Tesis</span>
+        <div class="play-circle"></div>
+      </div>
+      <div class="vid-body">
+        <div class="vid-title">Guía para Proyectos de Investigación y Tesis</div>
+        <div class="vid-desc">Documento completo con las etapas del desarrollo de tu proyecto de tesis de maestría.</div>
+        <div class="vid-footer">
+          <span class="vid-type">📄 Google Docs</span>
+          <span class="vid-arrow">Abrir →</span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- RECURSOS APA -->
+<section class="apa-sec" id="apa">
+  <div class="sec-label">Normas APA 7ma Edición</div>
+  <div class="sec-title">Artefactos y Recursos APA</div>
+  <div class="sec-line"></div>
+  <div class="sec-sub">Materiales de referencia, plantillas y guías para aplicar correctamente las normas APA 7 en tu trabajo de investigación.</div>
+
+  <div class="apa-grid">
+
+    <div class="apa-card">
+      <span class="new-tag">NUEVO</span>
+      <div class="apa-icon-wrap">📖</div>
+      <div class="apa-card-title">Guía Completa APA 7ma Edición</div>
+      <div class="apa-card-desc">Guía interactiva web con todos los aspectos de las normas APA 7: citas, referencias, formato y más.</div>
+      <a href="https://miltonfajardom.github.io/guia-normas-apa/" target="_blank" class="apa-btn">↗ Acceder</a>
+    </div>
+
+    <div class="apa-card">
+      <div class="apa-icon-wrap">📋</div>
+      <div class="apa-card-title">Tabla de Contenido – Guía Web</div>
+      <div class="apa-card-desc">Guía completa para crear tablas de contenido automáticas en Word y Google Docs paso a paso.</div>
+      <a href="https://miltonfajardom.github.io/Tablas-de-contenido-autom-ticas-/" target="_blank" class="apa-btn">↗ Acceder</a>
+    </div>
+
+    <div class="apa-card">
+      <div class="apa-icon-wrap">📝</div>
+      <div class="apa-card-title">Tabla de Contenido + Cuerpo</div>
+      <div class="apa-card-desc">Plantilla de Google Docs con la estructura del documento, estilos de encabezado y cuerpo del texto.</div>
+      <a href="https://docs.google.com/document/d/1lPv_JsFh1Ef9DxxGPckzmGQPPiXy-rMR8vgt9atwi8U/edit?usp=sharing" target="_blank" class="apa-btn">↗ Abrir</a>
+    </div>
+
+    <div class="apa-card">
+      <div class="apa-icon-wrap">🎓</div>
+      <div class="apa-card-title">Guía de Desarrollo de Tesis</div>
+      <div class="apa-card-desc">Documento completo con todas las etapas del desarrollo de proyectos de investigación de maestría.</div>
+      <a href="https://docs.google.com/document/d/1_MSdjMOJE7N8Y0IDN9K7kpnfJ6NNnF6xIKl8zMBb-EA/edit?usp=sharing" target="_blank" class="apa-btn">↗ Abrir</a>
+    </div>
+
+    <div class="apa-card">
+      <div class="apa-icon-wrap">💰</div>
+      <div class="apa-card-title">Manual de Finanzas Personales</div>
+      <div class="apa-card-desc">Manual completo en PDF con recursos de Khan Academy, Banco Popular y simuladores para estudiantes.</div>
+      <a href="https://docs.google.com/document/d/1J4kzB4RDhysehMAI3QXgWDGRL0GFiyl-Hdy0EdchGDU/edit?usp=sharing" target="_blank" class="apa-btn">↗ Acceder</a>
+    </div>
+
+    <div class="apa-card">
+      <span class="new-tag">BLOG</span>
+      <div class="apa-icon-wrap">🤖</div>
+      <div class="apa-card-title">IA en la Educación – Análisis</div>
+      <div class="apa-card-desc">Análisis comparativo de cuatro perspectivas sobre el impacto de la Inteligencia Artificial en la educación.</div>
+      <a href="https://miltonfajardom.substack.com/p/analisis-comparativo-cuatro-perspectivas" target="_blank" class="apa-btn">↗ Leer</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- HERRAMIENTAS IA -->
+<section class="ia-sec" id="ia">
+  <div class="sec-label">Inteligencia Artificial</div>
+  <div class="sec-title">Herramientas de IA para Estudiantes</div>
+  <div class="sec-line"></div>
+  <div class="sec-sub">Asistentes virtuales especializados para apoyar tu investigación, desarrollo profesional y proceso de tesis.</div>
+
+  <div class="ia-grid">
+
+    <a href="https://gemini.google.com/gem/1CzGM9rkZAh19DZDB-HVTaztP53TwKNPD?usp=sharing" target="_blank" class="ia-card">
+      <div class="ia-logo gemini">✦ Gemini</div>
+      <div class="ia-card-title">Mentor de Tesis</div>
+      <div class="ia-card-desc">Asistente especializado para guiarte en el proceso de tu tesis de maestría, paso a paso.</div>
+      <div class="ia-arrow">Abrir →</div>
+    </a>
+
+    <a href="https://chatgpt.com/g/g-iLzonljha-dewey-mentorai-tu-guia-academica-personal" target="_blank" class="ia-card">
+      <div class="ia-logo gpt">✦ GPT</div>
+      <div class="ia-card-title">Dewey MentorAI – Guía Académica</div>
+      <div class="ia-card-desc">Tu guía académica personal de Dewey University, entrenado para apoyar tu éxito estudiantil.</div>
+      <div class="ia-arrow">Abrir →</div>
+    </a>
+
+    <a href="https://chatgpt.com/g/g-67a93759be0c8191900368012ab3ec97-asistente-de-investigacion-y-normas-apa" target="_blank" class="ia-card">
+      <div class="ia-logo gpt">✦ GPT</div>
+      <div class="ia-card-title">Asistente de Investigación y APA</div>
+      <div class="ia-card-desc">Especializado en normas APA 7 y metodología de investigación. Genera citas y referencias al instante.</div>
+      <div class="ia-arrow">Abrir →</div>
+    </a>
+
+    <a href="https://chatgpt.com/g/g-693439cae8fc819182afa3be5bd64702-gestor-apa-universal-academico" target="_blank" class="ia-card">
+      <div class="ia-logo gpt">✦ GPT</div>
+      <div class="ia-card-title">Gestor APA Universal Académico</div>
+      <div class="ia-card-desc">Gestiona y formatea todas tus referencias académicas en formato APA 7 de manera automática.</div>
+      <div class="ia-arrow">Abrir →</div>
+    </a>
+
+    <a href="https://chatgpt.com/g/g-697e1c48ca6c8191bb81f1ca1dd26fcf-asistente-de-revision-sistematica-maestria" target="_blank" class="ia-card">
+      <div class="ia-logo gpt">✦ GPT</div>
+      <div class="ia-card-title">Asistente de Revisión Sistemática</div>
+      <div class="ia-card-desc">Apoyo especializado para revisiones sistemáticas de literatura a nivel de maestría.</div>
+      <div class="ia-arrow">Abrir →</div>
+    </a>
+
+    <a href="https://chatgpt.com/g/g-tVgvdPzNm-desarrollo-profesional" target="_blank" class="ia-card">
+      <div class="ia-logo gpt">✦ GPT</div>
+      <div class="ia-card-title">Desarrollo Profesional</div>
+      <div class="ia-card-desc">Asistente para tu crecimiento profesional, orientación de carrera y preparación para el mercado laboral.</div>
+      <div class="ia-arrow">Abrir →</div>
+    </a>
+
+    <a href="https://chatgpt.com/g/g-67ba4b9b61f08191a40e5255c96febd4-liderazgo-transformacional-ai" target="_blank" class="ia-card">
+      <div class="ia-logo gpt">✦ GPT</div>
+      <div class="ia-card-title">Liderazgo Transformacional AI</div>
+      <div class="ia-card-desc">Explora y desarrolla habilidades de liderazgo transformacional con apoyo de inteligencia artificial.</div>
+      <div class="ia-arrow">Abrir →</div>
+    </a>
+
+    <a href="https://chatgpt.com/g/g-680a5010a04481918971647b53266bba-asistente-de-finanzas-personales-estudiantes" target="_blank" class="ia-card">
+      <div class="ia-logo gpt">✦ GPT</div>
+      <div class="ia-card-title">Asistente de Finanzas Personales</div>
+      <div class="ia-card-desc">Orientación financiera personalizada para estudiantes. Presupuestos, ahorro y manejo del dinero.</div>
+      <div class="ia-arrow">Abrir →</div>
+    </a>
+
+  </div>
+</section>
+
+<!-- PLAYLISTS -->
+<section class="playlist-sec" id="playlists">
+  <div class="sec-label">YouTube</div>
+  <div class="sec-title">Playlists de Apoyo</div>
+  <div class="sec-line"></div>
+  <div class="sec-sub">Colecciones de videos organizadas por tema para acompañar tu proceso académico y personal.</div>
+
+  <div class="playlist-grid">
+
+    <a href="https://www.youtube.com/watch?v=g0O2K-Gc-jk&list=PLC3TcpYZXVcxMsCd87nPpmCxGCKOfID-B" target="_blank" class="pl-card">
+      <div class="pl-header salud">🧠</div>
+      <div class="pl-body">
+        <div class="pl-title">Salud Mental</div>
+        <div class="pl-desc">Recursos de bienestar emocional y salud mental para estudiantes universitarios.</div>
+        <div class="pl-youtube">▶ Ver Playlist en YouTube</div>
+      </div>
+    </a>
+
+    <a href="https://www.youtube.com/watch?v=l2XzmPNYzQs&list=PLC3TcpYZXVcx9a0T71FAnBn7oWAFdmvr" target="_blank" class="pl-card">
+      <div class="pl-header coloc">💼</div>
+      <div class="pl-body">
+        <div class="pl-title">Colocaciones y Carrera</div>
+        <div class="pl-desc">Orientación profesional, búsqueda de empleo y desarrollo de carrera para egresados.</div>
+        <div class="pl-youtube">▶ Ver Playlist en YouTube</div>
+      </div>
+    </a>
+
+    <a href="https://www.youtube.com/watch?v=nCZAbk90G8M&list=PLC3TcpYZXVcy3u5XAjjj0SzWdoOFhE_qE" target="_blank" class="pl-card">
+      <div class="pl-header fab">🔧</div>
+      <div class="pl-body">
+        <div class="pl-title">FabLab</div>
+        <div class="pl-desc">Tecnología, fabricación digital y recursos del laboratorio de innovación de Dewey.</div>
+        <div class="pl-youtube">▶ Ver Playlist en YouTube</div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contact-sec" id="contacto">
+  <div class="sec-label">Estamos Para Ti</div>
+  <div class="sec-title">Contáctanos</div>
+  <div class="sec-sub">¿Tienes preguntas? Comunícate con nosotros o visítanos directamente en el Centro de Investigación.</div>
+  <div class="contact-row">
+    <div class="c-item">
+      <div class="c-icon-box">📧</div>
+      <div class="c-label-txt">Email</div>
+      <div class="c-val-txt">ppoha@dewey.edu</div>
+    </div>
+    <div class="c-item">
+      <div class="c-icon-box">📞</div>
+      <div class="c-label-txt">Teléfono</div>
+      <div class="c-val-txt">(787) 710-8999</div>
+    </div>
+    <div class="c-item">
+      <div class="c-icon-box">📍</div>
+      <div class="c-label-txt">Ubicación</div>
+      <div class="c-val-txt">San Juan, Puerto Rico</div>
+    </div>
+    <div class="c-item">
+      <div class="c-icon-box">🌐</div>
+      <div class="c-label-txt">Web</div>
+      <div class="c-val-txt">www.dewey.edu</div>
+    </div>
+  </div>
+  <a href="mailto:ppoha@dewey.edu" class="btn btn-blue">✉ Enviar Mensaje</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>PPOHA – Título V Part B</strong> · Award <strong>#P031M220032</strong></p>
+  <p>Dewey University · San Juan, PR · <a href="https://www.dewey.edu">www.dewey.edu</a></p>
+  <p style="margin-top:0.7rem; max-width:700px; margin-left:auto; margin-right:auto;">
+    The contents of this website were developed under a grant from the Department of Education. Those contents do not necessarily represent the policy of the Department of Education, and you should not assume endorsement by the Federal Government.
+  </p>
+</footer>
+
+<script>
+  // Category pills (visual only)
+  document.querySelectorAll('.cat-pill').forEach(p => {
+    p.addEventListener('click', function() {
+      document.querySelectorAll('.cat-pill').forEach(x => x.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
